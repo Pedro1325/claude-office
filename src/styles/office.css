@@ -31,7 +31,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(var(--office-fit, 1));
 }
 
 .app-body {
@@ -1700,3 +1700,9 @@
   border-bottom: 1px solid #35363a;
   -webkit-app-region: no-drag;
 }
+
+/* Local change: no empty margins around the desktop window */
+.app-wrapper { width: var(--office-w, 1056px); height: var(--office-h, 682px); border: 0; border-radius: 0; }
+.app-wrapper .app-body > .office-view { flex: 0 0 754px; }
+.app-wrapper .app-body > .chat-column { flex: 1; width: auto; }
+.app-wrapper .chat-column > .slack-panel { width: auto; }

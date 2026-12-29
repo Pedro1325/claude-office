@@ -123,10 +123,12 @@ function backupOnce(file, original) {
 }
 
 function relayCommand(hooksDir, tool, event) {
-  const relay = join(hooksDir, RELAY)
+  // Local change: on Windows use forward slashes and `python` (no python3 command there)
+  const win = process.platform === 'win32'
+  const relay = win ? join(hooksDir, RELAY).replace(/\\/g, '/') : join(hooksDir, RELAY)
   // Why: the path goes into a shell command line inside JSON / TOML strings
   if (/["$`\\\n]/.test(relay)) throw new Error(`The hooks folder path ${hooksDir} has a character a hook command cannot carry (" $ \` \\ or a newline)`)
-  return `python3 -I "${relay}" ${tool}${event ? ` ${event}` : ''}`
+  return `${win ? 'python' : 'python3'} -I "${relay}" ${tool}${event ? ` ${event}` : ''}`
 }
 
 const isOurs = h => typeof h?.command === 'string' && h.command.includes(RELAY)

@@ -31,3 +31,14 @@ const phoneWithoutSecret = isPhoneFullPage && pagePhoneSecret === null
 const standalone = params.has('sim') || params.has('video') || !!viewerKey || !mayCarryOfficeToken(window.location) || phoneWithoutSecret
 const ready = standalone ? Promise.resolve(null) : loadRuntimeConfig()
 ready.then(render, render)
+
+// Local change: fill the whole browser window; the room scales, the chat takes the spare width
+const fitOffice = () => {
+  const fit = Math.min(window.innerWidth / 1056, window.innerHeight / 682)
+  const root = document.documentElement.style
+  root.setProperty('--office-fit', String(fit))
+  root.setProperty('--office-w', `${window.innerWidth / fit}px`)
+  root.setProperty('--office-h', `${window.innerHeight / fit}px`)
+}
+window.addEventListener('resize', fitOffice)
+fitOffice()
